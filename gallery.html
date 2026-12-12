@@ -17,6 +17,8 @@
   a { color: inherit; text-decoration: none; }
   button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
   html[lang="ar"] .en, html[lang="en"] .ar { display: none !important; }
+  /* العربي حروفه موصولة: أي تباعد بين الأحرف بيقطّعها (خصوصاً على سفاري بالآيفون) */
+  .ar, .ar * { letter-spacing: normal !important; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
   nav { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px var(--pad); background: linear-gradient(#070505f2, #070505cc 70%, transparent); }

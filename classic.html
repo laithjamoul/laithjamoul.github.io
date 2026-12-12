@@ -123,6 +123,8 @@
 
   /* اللغتين */
   html[lang="ar"] .en, html[lang="en"] .ar { display: none !important; }
+  /* العربي حروفه موصولة: أي تباعد بين الأحرف بيقطّعها (خصوصاً على سفاري بالآيفون) */
+  .ar, .ar * { letter-spacing: normal !important; }
   html[lang="en"] .quote { font-family: "Cormorant Garamond", serif; }
   html[lang="en"] .hero h1 { letter-spacing: -1px; }
   nav .logo .t { color: var(--text); }

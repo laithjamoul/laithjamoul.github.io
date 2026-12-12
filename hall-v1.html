@@ -24,6 +24,8 @@
   img { display: block; width: 100%; height: 100%; object-fit: cover; }
   a { color: inherit; text-decoration: none; }
   html[lang="ar"] .en, html[lang="en"] .ar { display: none !important; }
+  /* العربي حروفه موصولة: أي تباعد بين الأحرف بيقطّعها (خصوصاً على سفاري بالآيفون) */
+  .ar, .ar * { letter-spacing: normal !important; }
 
   /* ───── الشريط العلوي ───── */
   nav { position: fixed; inset: 0 0 auto 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 14px clamp(16px, 4vw, 48px); pointer-events: none; }

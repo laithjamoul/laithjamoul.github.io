@@ -14,6 +14,8 @@
   html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: 120px; }
   body { color: var(--text); font-family: "Alexandria", system-ui, sans-serif; font-weight: 300; line-height: 1.9; overflow-x: hidden; }
   img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* الصور للعرض بس: ما في قائمة حفظ ولا سحب ولا كبسة مطوّلة */
+  img { pointer-events: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
   a { color: inherit; text-decoration: none; }
   button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
   html[lang="ar"] .en, html[lang="en"] .ar { display: none !important; }
@@ -50,7 +52,7 @@
   /* صفوف متساوية الارتفاع: كل صورة بتاخد عرض على قد نسبتها */
   .rows { display: flex; flex-wrap: wrap; gap: var(--gap); }
   .rows::after { content: ""; flex: 1000 0 0; }
-  .ph { flex: calc(var(--r) * 100) 1 calc(var(--r) * var(--rh)); aspect-ratio: var(--r); position: relative; overflow: hidden; background: #15100c; display: block; }
+  .ph { padding: 0; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; flex: calc(var(--r) * 100) 1 calc(var(--r) * var(--rh)); aspect-ratio: var(--r); position: relative; overflow: hidden; background: #15100c; display: block; }
   .ph img { opacity: 0; transition: opacity .6s, transform .6s cubic-bezier(.2,.7,.2,1), filter .4s; }
   .ph img.in { opacity: 1; }
   .ph:hover img, .ph:focus-visible img { transform: scale(1.04); filter: brightness(1.12); }
@@ -114,7 +116,7 @@
   <div class="top"><span class="count" id="lbCount"></span><button class="x" id="lbClose" type="button" aria-label="Close">×</button></div>
   <button class="arrow prev" id="lbPrev" type="button" aria-label="Previous">‹</button>
   <button class="arrow next" id="lbNext" type="button" aria-label="Next">›</button>
-  <div class="stage"><img id="lbImg" alt=""></div>
+  <div class="stage"><img id="lbImg" alt="" draggable="false"></div>
   <div class="cat" id="lbCat"></div>
 </div>
 <div id="grain"></div>
@@ -133,7 +135,7 @@ $('chips').innerHTML = keys.map(k => `<a href="#${k}" data-k="${k}">${bi(...CATS
 $('gallery').innerHTML = keys.map((k, n) => {
   const list = PHOTOS.map((p, i) => ({ ...p, i })).filter(p => p.c === k);
   return `<section id="${k}"><div class="sec-head"><span class="num">0${n + 1}</span><h2>${bi(...CATS[k])}</h2><small>${list.length} ${bi('صورة', 'PHOTOS')}</small></div>
-    <div class="rows">${list.map(p => `<a class="ph" href="${DIR}${p.f}" data-i="${p.i}" style="--r:${(p.w / p.h).toFixed(3)}"><img src="${DIR}t/${p.f}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async" alt="${CATS[k][1]} — ${p.i + 1}"></a>`).join('')}</div></section>`;
+    <div class="rows">${list.map(p => `<button class="ph" type="button" data-i="${p.i}" style="--r:${(p.w / p.h).toFixed(3)}" aria-label="${CATS[k][1]} ${p.i + 1}"><img src="${DIR}t/${p.f}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async" draggable="false" alt=""></button>`).join('')}</div></section>`;
 }).join('');
 document.querySelectorAll('.ph img').forEach(img => { const on = () => img.classList.add('in'); img.complete ? on() : img.addEventListener('load', on); });
 
@@ -157,11 +159,11 @@ function show(i) {
 }
 function open(i) { lastFocus = document.activeElement; lb.classList.add('open'); document.body.style.overflow = 'hidden'; show(i); $('lbClose').focus(); }
 function close() { lb.classList.remove('open'); document.body.style.overflow = ''; lbImg.removeAttribute('src'); if (lastFocus) lastFocus.focus(); }
-$('gallery').addEventListener('click', e => { const a = e.target.closest('.ph'); if (a) { e.preventDefault(); open(+a.dataset.i); } });
+$('gallery').addEventListener('click', e => { const a = e.target.closest('.ph'); if (a) open(+a.dataset.i); });
 $('lbClose').addEventListener('click', close);
 $('lbPrev').addEventListener('click', () => show(cur + (rtl() ? 1 : -1)));   // بالعربي: اليسار = التالي
 $('lbNext').addEventListener('click', () => show(cur + (rtl() ? -1 : 1)));
-lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+lb.addEventListener('click', e => { if (e.target !== lb && !e.target.classList.contains('stage')) return; const r = lbImg.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) close(); });
 addEventListener('keydown', e => {
   if (!lb.classList.contains('open')) return;
   if (e.key === 'Escape') close();
@@ -183,6 +185,11 @@ let saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
 const q = new URLSearchParams(location.search).get('lang');
 setLang(q === 'en' || q === 'ar' ? q : (saved || 'ar'));
 $('langBtn').addEventListener('click', () => setLang(document.documentElement.lang === 'ar' ? 'en' : 'ar'));
+</script>
+<script>
+/* منع قائمة الحفظ والسحب عن الصور */
+addEventListener('contextmenu', e => { if (!e.target.closest('a[href^="http"], a[href^="mailto"], a[href^="tel"]')) e.preventDefault(); });
+addEventListener('dragstart', e => e.preventDefault());
 </script>
 </body>
 </html>

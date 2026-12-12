@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ليث جمول — مصوّر وصانع أفلام</title>
+<meta name="description" content="ليث جمول — مصوّر وصانع محتوى بصري. قصتي، نظرتي للسينما، وصور من عدستي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;800&family=Amiri:ital@0;1&family=Cormorant+Garamond:ital@1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0c0b0a;
+    --bg-soft: #151311;
+    --line: #2a2622;
+    --text: #ece6dc;
+    --muted: #9a9187;
+    --accent: #d9a441;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Alexandria", system-ui, sans-serif;
+    font-weight: 300;
+    line-height: 1.9;
+  }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a { color: inherit; text-decoration: none; }
+
+  /* شريط التنقل */
+  nav {
+    position: fixed; inset: 0 0 auto 0; z-index: 10;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px clamp(20px, 5vw, 64px);
+    background: linear-gradient(#0c0b0aee, #0c0b0a00);
+  }
+  nav .logo { font-weight: 800; letter-spacing: .5px; }
+  nav .logo span { color: var(--accent); }
+  nav ul { display: flex; gap: clamp(14px, 3vw, 34px); list-style: none; font-size: 14px; }
+  nav a { color: var(--muted); transition: color .2s; }
+  nav a:hover { color: var(--accent); }
+
+  /* الواجهة */
+  .hero {
+    min-height: 100svh; position: relative;
+    display: flex; align-items: flex-end;
+    padding: 0 clamp(20px, 5vw, 64px) clamp(60px, 10vh, 120px);
+    overflow: hidden;
+  }
+  .hero .backdrop {
+    position: absolute; inset: 0; z-index: -2;
+    background: radial-gradient(ellipse at 25% 30%, #4a3520 0%, #1a1410 45%, #0c0b0a 80%);
+  }
+  .hero .backdrop img { opacity: .55; }
+  .hero::after {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(to top, var(--bg) 5%, transparent 60%);
+  }
+  .hero .kicker { color: var(--accent); font-size: 14px; letter-spacing: 3px; }
+  .hero h1 { font-size: clamp(44px, 9vw, 120px); font-weight: 800; line-height: 1.15; margin: 10px 0 18px; }
+  .hero p { max-width: 520px; color: var(--muted); font-size: clamp(15px, 1.6vw, 18px); }
+
+  /* الأقسام */
+  section { padding: clamp(70px, 12vh, 140px) clamp(20px, 5vw, 64px); max-width: 1200px; margin: 0 auto; }
+  .label { color: var(--accent); font-size: 13px; letter-spacing: 3px; margin-bottom: 14px; }
+  h2 { font-size: clamp(28px, 4.5vw, 52px); font-weight: 800; line-height: 1.3; margin-bottom: 30px; }
+
+  /* القصة */
+  .story { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(28px, 5vw, 70px); align-items: start; }
+  .story .portrait { aspect-ratio: 4/5; background: var(--bg-soft); border: 1px solid var(--line); position: sticky; top: 90px; }
+  .story p { margin-bottom: 20px; color: #cfc8bd; font-size: 17px; }
+  .story p:first-of-type::first-letter { color: var(--accent); font-weight: 800; font-size: 1.6em; }
+
+  /* السينما */
+  .quote {
+    font-family: "Amiri", serif; font-style: italic;
+    font-size: clamp(24px, 3.6vw, 42px); line-height: 1.7;
+    border-inline-start: 3px solid var(--accent); padding-inline-start: 24px;
+    margin-bottom: 50px; max-width: 900px;
+  }
+  .loves { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .loves div { background: var(--bg); padding: 30px 26px; }
+  .loves .num { color: var(--accent); font-size: 13px; letter-spacing: 2px; }
+  .loves h3 { font-size: 20px; font-weight: 600; margin: 8px 0 10px; }
+  .loves p { color: var(--muted); font-size: 15px; }
+  .films { margin-top: 50px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .films span { border: 1px solid var(--line); padding: 6px 16px; font-size: 14px; color: #cfc8bd; border-radius: 99px; }
+
+  /* المعرض */
+  .gallery { display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px; }
+  .gallery figure { background: var(--bg-soft); border: 1px solid var(--line); overflow: hidden; cursor: zoom-in; grid-column: span 4; aspect-ratio: 4/5; }
+  .gallery figure.wide { grid-column: span 8; aspect-ratio: 16/10; }
+  .gallery figure.full { grid-column: span 12; aspect-ratio: 21/9; }
+  .gallery img { transition: transform .6s ease; }
+  .gallery figure:hover img { transform: scale(1.04); }
+
+  /* صورة مؤقتة لما الملف مش موجود */
+  .ph { display: grid; place-items: center; color: #5a534b; font-size: 13px; letter-spacing: 1px; }
+
+  /* عارض الصور */
+  #lightbox { position: fixed; inset: 0; z-index: 50; background: #000e; display: none; place-items: center; padding: 20px; cursor: zoom-out; }
+  #lightbox.open { display: grid; }
+  #lightbox img { width: auto; height: auto; max-width: 100%; max-height: 92vh; object-fit: contain; }
+
+  /* التواصل */
+  footer { border-top: 1px solid var(--line); text-align: center; padding: clamp(60px, 10vh, 110px) 20px 40px; }
+  footer h2 { margin-bottom: 14px; }
+  footer .links { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin: 28px 0 50px; }
+  footer .links a { border: 1px solid var(--accent); color: var(--accent); padding: 10px 26px; border-radius: 99px; font-size: 15px; transition: .2s; }
+  footer .links a:hover { background: var(--accent); color: var(--bg); }
+  footer small { color: var(--muted); }
+
+  @media (max-width: 760px) {
+    nav ul { display: none; }
+    .story { grid-template-columns: 1fr; }
+    .story .portrait { position: static; }
+    .loves { grid-template-columns: 1fr; }
+    .gallery figure, .gallery figure.wide { grid-column: span 12; }
+    .gallery figure.full { aspect-ratio: 16/10; }
+  }
+
+  /* اللغتين */
+  html[lang="ar"] .en, html[lang="en"] .ar { display: none !important; }
+  html[lang="en"] .quote { font-family: "Cormorant Garamond", serif; }
+  html[lang="en"] .hero h1 { letter-spacing: -1px; }
+  nav .logo .t { color: var(--text); }
+  #langBtn { background: none; border: 1px solid var(--line); color: var(--text); font: inherit; font-size: 13px; padding: 5px 14px; border-radius: 99px; cursor: pointer; transition: .2s; }
+  #langBtn:hover { border-color: var(--accent); color: var(--accent); }
+  nav ul { margin-inline-start: auto; margin-inline-end: clamp(14px, 3vw, 34px); }
+  footer .phone { margin: -26px 0 44px; color: var(--muted); letter-spacing: 1px; }
+  footer .phone a:hover { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#top"><span class="t ar">ليث</span><span class="t en">Laith</span><span>.</span></a>
+  <ul>
+    <li><a href="#story"><span class="ar">القصة</span><span class="en">Story</span></a></li>
+    <li><a href="#cinema"><span class="ar">السينما</span><span class="en">Cinema</span></a></li>
+    <li><a href="#gallery"><span class="ar">الصور</span><span class="en">Photos</span></a></li>
+    <li><a href="#contact"><span class="ar">تواصل</span><span class="en">Contact</span></a></li>
+  </ul>
+  <button id="langBtn" type="button" aria-label="Switch language"><span class="ar">EN</span><span class="en">عربي</span></button>
+</nav>
+
+<header class="hero" id="top">
+  <div class="backdrop"><img src="images/hero.jpg" alt=""></div>
+  <div>
+    <div class="kicker ar">مصوّر · صانع محتوى بصري · مخرج عالطريق</div>
+    <div class="kicker en">PHOTOGRAPHER · VISUAL CREATOR · DIRECTOR IN THE MAKING</div>
+    <h1><span class="ar">ليث جمول</span><span class="en">Laith Jamoul</span></h1>
+    <p class="ar">بصوّر التفاصيل اللي ما حدا بينتبهلها، وبحاول خلّيها تحكي.</p>
+    <p class="en">I photograph the details nobody notices, and try to make them speak.</p>
+  </div>
+</header>
+
+<section id="story">
+  <div class="label ar">٠١ — القصة</div>
+  <div class="label en">01 — STORY</div>
+  <h2><span class="ar">من وين بلّشت الحكاية</span><span class="en">Where it all started</span></h2>
+  <div class="story">
+    <div class="portrait"><img src="images/portrait.jpg" alt="Laith Jamoul"></div>
+
+    <div class="ar">
+      <p>اسمي ليث جمول، عمري ١٩ سنة. من صغري برسم وبشتغل هاند ميد وبحب الأشياء الفنية، حتى طريقة لبسي غريبة وما بتشبه اللباس التقليدي للمجتمع. بهتم بالفاشن، وما بحب الشي التريندي والمعتاد.</p>
+      <p>من وقت ما كنت صغير كنت حب وثّق اللحظات والذكريات، واحتفظ بالأشياء اللي بحبها وبالأشياء العتيقة. ومن عمر الـ ١٧ تقريباً بلّشت اكتشف شو بحب فعلاً: باللبس، بأسلوب الحياة، وبالميول الفنية. بلّشت صوّر أشياء عادية؛ أي شي كنت شوفه كنت حس فيه طابع غريب أو شي ملفت. كنت دقّق عالتفاصيل اللي ما حدا بيشوفها، وحاول أظهرها بأسلوبي.</p>
+      <p>ما اكتفيت بالتصوير الفوتوغرافي. بلّشت صوّر فيديو لأشخاص وأماكن بطريقة سينمائية بسيطة وبطابعي الخاص، اللي مايل للـ aesthetic mood والـ vintage mood. اكتشفت إني بحب الشي العتيق، لأنه بيخلّي قيمة الشي المعنوية تظهر أكتر من المادية. صرت عدّل الصور على Lightroom والفيديوهات على CapCut وأنشرها على حسابي، ولاقيت إقبال كتير كبير من الناس عالسوشال ميديا ومن رفقاتي القراب.</p>
+      <p>لقيت عنّا كاميرا ديجيتال قديمة ما بتشتغل، وأنا بالأصل مولع بالكاميرات القديمة والتصوير الفوري وكاميرات الكوداك. صلّحتها وبلّشت صوّر فيها رفقاتي وأعمل ريلز، لأني كتير بحب مود التصوير فيها. بعدها صلّحت كاميرا الكوداك، كاميرا الأفلام، ولهلق بعدني بصوّر فيها على أمل لاقي طريقة حمّض فيها الفيلم.</p>
+      <p>من ٨ أشهر إجاني أول عرض شغل: مسرح بمدينتنا اسمه «كرتون ستيج». عملت مقابلة مع مدير المسرح فراس حاتم ووافي العباس، شافوا شغلي وكتير عجبهم، وبلّشت معهم وضلّيت ٤ شهور. كانت أول تجربة إلي بشغل التصوير: الشي اللي كنت صوّره لأنه بنظري حلو وبيعبّر، تحوّل لشغل بيطالعلي مردود مادي وبيبنيلي طريق لمستقبلي.</p>
+      <p>بعدها صرت انعرف بالمدينة وصار في ناس تطلبني لتصوير إعلانات. اشتغلت بشركة NVT بقسم الماركيتينغ، وكان شرط أساسي عندهم اللغة الإنجليزية القوية، وأنا كنت محقّقه لأني طوّرت لغتي لحالي من الأغاني والأفلام. بعدها اشتغلت فري لانس بتصوير محتوى إعلاني لمحلات تجارية، وجلسات تصوير ومشاريع تخرّج، وفترة قصيرة مع شركة ماركيتينغ تصوير وإيديت.</p>
+      <p>قررت ركّز على حالي أكتر، فجرّبت البرامج الأوسع متل Adobe Premiere وDaVinci Resolve وحبّيتها كتير. بس بسبب محدودية الأدوات ما قدرت طوّر حالي فيها كفاية، لأن ما عندي غير موبايلي صوّر وعدّل عليه.</p>
+      <p>هلق أنا بشتغل بشركة Art Made بقسم الماركيتينغ، تصوير وإيديت، وبنفس الوقت عم طوّر حالي بالتصوير السينمائي وصناعة الأفلام. اكتشفت إني مش بس بحب التصوير؛ بحب الديكور والإضاءة كمان، وبصنع شغلات هاند ميد وبنسّق فيها غرفتي لتشبهني. فسألت حالي: شو الشي الشامل لكل هدول؟ وطلع الجواب: الإخراج السينمائي.</p>
+      <p>تخرّجت من الثانوية دورة ٢٠٢٥ بمعدل ٨٥٪، بس شهادتي مش معترف فيها بسبب الظروف اللي صارت بمنطقتي. فهلق عم اشتغل وادرس سوا لحتى عيد البكالوريا وفوت عالفرع اللي بدي ياه.</p>
+    </div>
+
+    <div class="en">
+      <p>My name is Laith Jamoul, and I'm 19. Since I was a kid I've been drawing, making things by hand and falling for anything artistic. Even the way I dress is unusual and doesn't look like what people around me wear. I care about fashion, and I've never liked what's trendy or expected.</p>
+      <p>I always loved documenting moments and memories, and keeping the things I love, especially old things. Around the age of 17 I started discovering what I really like: in clothes, in lifestyle, in art. I began photographing ordinary things; anything I saw seemed to have something strange or striking about it. I looked closely at the details nobody else could see, and tried to show them in my own way.</p>
+      <p>Photography wasn't enough. I started filming people and places in a simple cinematic way with my own touch, leaning toward an aesthetic, vintage mood. I found out I love old things, because they let the sentimental value of something show more than its material value. I edited my photos in Lightroom and my videos in CapCut and posted them on my account, and the response from people on social media and from my close friends was huge.</p>
+      <p>At home I found an old digital camera that didn't work. I'm obsessed with old cameras, instant photography and Kodak cameras, so I fixed it and started shooting my friends and making reels with it, because I love the mood it gives. Then I fixed a Kodak film camera, and I'm still shooting on it today, hoping to find a way to develop the film.</p>
+      <p>Eight months ago my first job offer came: a theatre in my city called Cartoon Stage. I interviewed with the theatre's director Firas Hatem and with Wafi Al-Abbas; they saw my work, liked it a lot, and I stayed with them for four months. It was my first experience working as a photographer: what I used to shoot simply because I found it beautiful and expressive became work that paid, and a road toward my future.</p>
+      <p>After that people in the city started to know me and ask me to shoot ads. I joined the marketing department at NVT, where strong English was a main requirement. I had it, because I taught myself the language through songs and films. Then I freelanced, shooting ad content for local shops, photo sessions and graduation projects, and spent a short time shooting and editing for a marketing agency.</p>
+      <p>I decided to focus on myself, so I tried bigger editing software like Adobe Premiere and DaVinci Resolve and loved them. But my tools are limited: my phone is the only thing I have to shoot and edit on, so I couldn't go as far with them as I wanted.</p>
+      <p>Today I work in the marketing department at Art Made, shooting and editing, while I keep growing in cinematography and filmmaking. I realised I don't only love the camera; I love set decoration and lighting too, and I make handmade pieces and arrange my room with them so it looks like me. So I asked myself: what brings all of this together? The answer was film directing.</p>
+      <p>I graduated from high school in 2025 with an 85% average, but my certificate isn't recognised because of what happened in my region. So now I work and study at the same time, to retake the baccalaureate and get into the university programme I want.</p>
+    </div>
+  </div>
+</section>
+
+<section id="cinema">
+  <div class="label ar">٠٢ — السينما</div>
+  <div class="label en">02 — CINEMA</div>
+  <h2><span class="ar">شو بيلفتني بالسينما</span><span class="en">What catches my eye in cinema</span></h2>
+  <p class="quote ar">«الصورة بتقدر تحكي قصة وتوصّل شعور، بدون ما تحتاج تشرح.»</p>
+  <p class="quote en">“An image can tell a story and deliver a feeling without needing to explain.”</p>
+  <div class="loves">
+    <div>
+      <div class="num"><span class="ar">٠١</span><span class="en">01</span></div>
+      <h3><span class="ar">الألوان</span><span class="en">Colour</span></h3>
+      <p class="ar">أول شي بتلقطه عيني بأي مشهد. اللون لحاله بيحدد مود الصورة قبل ما يصير فيها أي شي.</p>
+      <p class="en">The first thing my eye catches in any scene. Colour alone sets the mood before anything happens.</p>
+    </div>
+    <div>
+      <div class="num"><span class="ar">٠٢</span><span class="en">02</span></div>
+      <h3><span class="ar">التكوين</span><span class="en">Composition</span></h3>
+      <p class="ar">وين الشخص أو العنصر اللي عم نصوّره موجود بالكادر. مكانه بيحكي عنه أكتر من أي حوار.</p>
+      <p class="en">Where the person or the subject sits in the frame. Its place says more than any dialogue.</p>
+    </div>
+    <div>
+      <div class="num"><span class="ar">٠٣</span><span class="en">03</span></div>
+      <h3><span class="ar">الإضاءة</span><span class="en">Light</span></h3>
+      <p class="ar">الإضاءة الطبيعية اللي فايتة من الشبابيك، وكيف بترسم المشهد.</p>
+      <p class="en">Natural light coming in through the windows, and the way it shapes a scene.</p>
+    </div>
+  </div>
+  <div class="films">
+    <span>Vintage mood</span><span>Aesthetic mood</span>
+    <span><span class="ar">كوداك فيلم</span><span class="en">Kodak film</span></span>
+    <span><span class="ar">ديجيتال قديمة</span><span class="en">Old digital camera</span></span>
+    <span>Lightroom</span><span>CapCut</span><span>DaVinci Resolve</span><span>Adobe Premiere</span>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="label ar">٠٣ — الصور</div>
+  <div class="label en">03 — PHOTOS</div>
+  <h2><span class="ar">من عدستي</span><span class="en">Through my lens</span></h2>
+  <div class="gallery">
+    <figure class="wide"><img src="images/01.jpg" alt=""></figure>
+    <figure><img src="images/02.jpg" alt=""></figure>
+    <figure><img src="images/03.jpg" alt=""></figure>
+    <figure><img src="images/04.jpg" alt=""></figure>
+    <figure><img src="images/05.jpg" alt=""></figure>
+    <figure class="full"><img src="images/06.jpg" alt=""></figure>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="label ar">٠٤ — تواصل</div>
+  <div class="label en">04 — CONTACT</div>
+  <h2><span class="ar">خلّينا نشتغل سوا</span><span class="en">Let's work together</span></h2>
+  <div class="links">
+    <a href="https://www.instagram.com/theycallmetimmy___" target="_blank" rel="noopener">Instagram</a>
+    <a href="mailto:laithjamoul44@gmail.com">Email</a>
+    <a href="https://wa.me/963967596361" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+  <p class="phone"><a href="tel:+963967596361" dir="ltr">+963 967 596 361</a></p>
+  <small>© 2026 <span class="ar">ليث جمول</span><span class="en">Laith Jamoul</span></small>
+</footer>
+
+<div id="lightbox"><img alt=""></div>
+
+<script>
+  // تبديل اللغة
+  const setLang = l => {
+    document.documentElement.lang = l;
+    document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+    document.title = l === 'ar' ? 'ليث جمول — مصوّر وصانع أفلام' : 'Laith Jamoul — Photographer & Filmmaker';
+    try { localStorage.setItem('lang', l); } catch (e) {}
+  };
+  let saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  const q = new URLSearchParams(location.search).get('lang');
+  setLang(q === 'en' || q === 'ar' ? q : (saved || 'ar'));
+  document.getElementById('langBtn').addEventListener('click', () =>
+    setLang(document.documentElement.lang === 'ar' ? 'en' : 'ar'));
+
+  // إذا الصورة مش موجودة، منحط مكانها مربع مؤقت باسم الملف
+  document.querySelectorAll('img[src^="images/"]').forEach(img => {
+    const fallback = () => {
+      const box = img.parentElement;
+      box.classList.add('ph');
+      box.style.cursor = 'default';
+      box.textContent = img.getAttribute('src');
+    };
+    if (img.complete && img.naturalWidth === 0) fallback();
+    else img.addEventListener('error', fallback);
+  });
+
+  // تكبير الصورة عند الضغط
+  const lb = document.getElementById('lightbox');
+  document.querySelector('.gallery').addEventListener('click', e => {
+    const img = e.target.closest('figure')?.querySelector('img');
+    if (!img) return;
+    lb.querySelector('img').src = img.src;
+    lb.classList.add('open');
+  });
+  lb.addEventListener('click', () => lb.classList.remove('open'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+</script>
+</body>
+</html>

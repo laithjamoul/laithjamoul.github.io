@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ليث جمول — مصوّر وصانع أفلام</title>
+<meta name="claude:search" content="Bilingual Arabic and English portfolio site for a photographer and filmmaker. The visitor sits in a dark cinema hall and scrolls to watch a personal story play on the screen, then the view cuts to a horizontal film strip with more story, thoughts on cinema and photo frames, ending with contact links. A scrollytelling one-page portfolio with a movie theater theme.">
+<meta name="description" content="ليث جمول — مصوّر وصانع محتوى بصري. قصتي، نظرتي للسينما، وصور من عدستي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;800&family=Amiri:ital@0;1&family=Cormorant+Garamond:ital@1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #070505;
+    --text: #f1e9da;
+    --muted: #a89c8c;
+    --accent: #e0a94a;
+    --film: #0d0b0a;
+    --vh: 1vh;
+  }
+  @supports (height: 1svh) { :root { --vh: 1svh; } }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: "Alexandria", system-ui, sans-serif; font-weight: 300; line-height: 1.9; overflow-x: hidden; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a { color: inherit; text-decoration: none; }
+  html[lang="ar"] .en, html[lang="en"] .ar { display: none !important; }
+
+  /* ───── الشريط العلوي ───── */
+  nav { position: fixed; inset: 0 0 auto 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 14px clamp(16px, 4vw, 48px); pointer-events: none; }
+  nav > * { pointer-events: auto; }
+  nav .logo { font-weight: 800; }
+  nav .logo i { color: var(--accent); font-style: normal; }
+  #langBtn { background: #0008; border: 1px solid #fff3; color: var(--text); font: inherit; font-size: 13px; padding: 5px 14px; border-radius: 99px; cursor: pointer; }
+  #langBtn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ───── الفصل الأول: قاعة السينما ───── */
+  #hallTrack { position: relative; }
+  .hallView { position: sticky; top: 0; height: calc(var(--vh) * 100); overflow: hidden; }
+  .hall {
+    position: absolute; inset: 0; transform-origin: 50% 37%; will-change: transform;
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 36%, #3a2a1c 0%, #140d0a 55%, #050303 100%);
+  }
+  .curtain { position: absolute; top: 0; bottom: 0; width: clamp(18px, 9vw, 150px);
+    background: repeating-linear-gradient(90deg, #2a0a0d 0 14px, #561820 14px 22px, #1c0608 22px 36px); }
+  .curtain::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#000c, #0003 35%, #000d); }
+  .curtain.l { left: 0; box-shadow: 30px 0 60px #000a; }
+  .curtain.r { right: 0; box-shadow: -30px 0 60px #000a; }
+
+  /* ضو البروجكتور */
+  .beam { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+    background: linear-gradient(to top, #ffe9c022, #ffe9c008 60%, transparent);
+    clip-path: polygon(46% 100%, 54% 100%, 86% 10%, 14% 10%); animation: flicker 3.2s infinite steps(1); }
+  @keyframes flicker { 0%,100% { opacity: .9 } 12% { opacity: .7 } 14% { opacity: 1 } 47% { opacity: .8 } 50% { opacity: 1 } 78% { opacity: .75 } 80% { opacity: .95 } }
+
+  .screen {
+    position: absolute; left: 50%; top: calc(var(--vh) * 9); transform: translateX(-50%);
+    height: min(calc(var(--vh) * 57), calc(86vw * 9 / 16)); aspect-ratio: 16 / 9;
+    background: #17120e; overflow: hidden; border-radius: 3px;
+    box-shadow: 0 0 0 6px #000, 0 0 140px 30px #ffdfae2e, 0 40px 120px #ffdfae18;
+  }
+  .screen::after { /* حبيبات الفيلم */
+    content: ""; position: absolute; inset: -50%; pointer-events: none; opacity: .13; z-index: 5;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: grain .5s steps(4) infinite; }
+  @keyframes grain { 0% { transform: translate(0,0) } 25% { transform: translate(-6%,4%) } 50% { transform: translate(5%,-7%) } 75% { transform: translate(-3%,-4%) } }
+  .counter { position: absolute; top: 10px; inset-inline-end: 14px; z-index: 6; font-size: 11px; letter-spacing: 2px; color: #fff7; direction: ltr; }
+
+  .slide { position: absolute; inset: 0; opacity: 0; transition: opacity .55s ease, transform .9s ease; transform: scale(1.03); display: flex; flex-direction: column; justify-content: center; padding: clamp(18px, 5%, 64px); }
+  .slide.on { opacity: 1; transform: none; z-index: 2; }
+  .slide .chap { color: var(--accent); font-size: clamp(11px, 1vw, 14px); letter-spacing: 3px; margin-bottom: .8em; }
+  .slide p { font-size: clamp(13.5px, calc(1.3vw + var(--vh) * .5), 19px); color: #e9e0d0; max-width: 46em; }
+  .slide.title { justify-content: flex-end; }
+  .slide.title h1 { font-size: clamp(38px, 8vw, 104px); font-weight: 800; line-height: 1.15; }
+  .slide.title p { color: #d8cdbb; }
+  .slide .bgimg { position: absolute; inset: 0; z-index: -1; }
+  .slide .bgimg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, #0b0806ee 10%, #0b080655 70%); }
+  .slide.pic { padding: 0; cursor: zoom-in; }
+  .slide.split { flex-direction: row; align-items: center; gap: 5%; }
+  .slide.split .ph-wrap { flex: 0 0 34%; height: 100%; }
+  .slide.split .txt { flex: 1; }
+
+  /* الكراسي */
+  .seats { position: absolute; inset: auto 0 0 0; height: calc(var(--vh) * 34); pointer-events: none; }
+  .row { position: absolute; left: 50%; display: flex; gap: calc(var(--w) * .12); transform: translateX(-50%); }
+  .seat { flex: 0 0 var(--w); width: var(--w); height: calc(var(--w) * 1.25); position: relative;
+    border-radius: 42% 42% 6px 6px / 34% 34% 6px 6px;
+    background: linear-gradient(180deg, #ffd6a033 0, transparent 7%), linear-gradient(var(--c1), var(--c2)); }
+  .seat.p::before { content: ""; position: absolute; left: 50%; top: -34%; width: 50%; aspect-ratio: 1 / 1.15; transform: translateX(-50%); border-radius: 50%; background: #070404; box-shadow: 0 calc(var(--w) * .3) 0 calc(var(--w) * .12) #070404; }
+  .row.r1 { --w: clamp(40px, 5.6vw, 82px); bottom: calc(var(--vh) * 15); --c1: #5a1b22; --c2: #2a0b0f; }
+  .row.r2 { --w: clamp(56px, 8vw, 116px); bottom: calc(var(--vh) * 5); --c1: #47151b; --c2: #1d080a; }
+  .row.r3 { --w: clamp(80px, 11.5vw, 168px); bottom: calc(var(--vh) * -7); --c1: #2e0d11; --c2: #100405; }
+  .seats::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 40%, #000c); }
+
+  .hint { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 3; font-size: 12px; letter-spacing: 2px; color: #fffa; transition: opacity .4s; text-align: center; white-space: nowrap; }
+  .hint b { display: block; font-weight: 300; animation: bob 1.4s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(6px) } }
+
+  #flash { position: fixed; inset: 0; z-index: 15; background: #fff3d8; opacity: 0; pointer-events: none; }
+
+  /* ───── الفصل التاني: شريط الفيلم ───── */
+  #stripTrack { position: relative; z-index: 2; margin-top: calc(var(--vh) * -100); visibility: hidden; }
+  .stripView { position: sticky; top: 0; height: calc(var(--vh) * 100); overflow: hidden; display: flex; align-items: center;
+    background: radial-gradient(ellipse at 50% 50%, #3b2a18 0%, #150f0a 60%, #070505 100%); }
+  .strip { display: flex; align-items: stretch; gap: 14px; width: max-content; height: calc(var(--vh) * 74); padding: 34px 40px; position: relative; will-change: transform;
+    background: var(--film); box-shadow: 0 30px 80px #000a; }
+  .strip::before, .strip::after { /* ثقوب الفيلم */
+    content: ""; position: absolute; left: 0; right: 0; height: 16px;
+    background: repeating-linear-gradient(90deg, transparent 0 12px, #e9d7b4 12px 30px, transparent 30px 42px); opacity: .85; border-radius: 2px; }
+  .strip::before { top: 9px; } .strip::after { bottom: 9px; }
+  .frame { position: relative; flex: 0 0 auto; height: 100%; border-radius: 4px; overflow: hidden; background: #1a1511; counter-increment: f; }
+  .frame::after { content: counter(f, decimal-leading-zero) "A"; position: absolute; bottom: 6px; inset-inline-end: 10px; font-size: 10px; letter-spacing: 2px; color: var(--accent); opacity: .8; direction: ltr; }
+  .frame.photo { aspect-ratio: 3 / 2; cursor: zoom-in; filter: sepia(.12); }
+  .frame.photo.tall { aspect-ratio: 4 / 5; }
+  .frame.text { width: min(540px, 82vw); display: flex; flex-direction: column; justify-content: center; padding: clamp(20px, 3vw, 44px); background: #14100d; }
+  .frame.text .chap { color: var(--accent); font-size: 13px; letter-spacing: 3px; margin-bottom: 12px; }
+  .frame.text p { font-size: clamp(14px, calc(.6vw + var(--vh) * .9), 17px); color: #ddd3c2; }
+  .frame.text h3 { font-size: clamp(22px, 2.4vw, 32px); font-weight: 800; margin-bottom: 10px; }
+  .frame.head { width: min(620px, 86vw); }
+  .frame.head h2 { font-size: clamp(26px, 3.2vw, 44px); font-weight: 800; line-height: 1.3; margin-bottom: 22px; }
+  .quote { font-family: "Amiri", serif; font-style: italic; font-size: clamp(21px, 2.3vw, 32px) !important; line-height: 1.7; border-inline-start: 3px solid var(--accent); padding-inline-start: 18px; color: var(--text) !important; }
+  html[lang="en"] .quote { font-family: "Cormorant Garamond", serif; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .chips span { border: 1px solid #fff2; padding: 4px 14px; font-size: 13px; border-radius: 99px; }
+
+  .ph { display: grid !important; place-items: center; color: #6a6055; font-size: 12px; letter-spacing: 1px; cursor: default !important; background: repeating-linear-gradient(45deg, #1b1612 0 14px, #17130f 14px 28px); direction: ltr; }
+
+  /* ───── النهاية ───── */
+  footer { position: relative; z-index: 3; background: var(--bg); text-align: center; padding: clamp(80px, 16vh, 160px) 20px 40px; }
+  footer .end { font-family: "Cormorant Garamond", "Amiri", serif; font-style: italic; color: var(--muted); font-size: 22px; letter-spacing: 4px; margin-bottom: 40px; }
+  footer h2 { font-size: clamp(30px, 5vw, 60px); font-weight: 800; }
+  footer .links { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin: 30px 0 22px; }
+  footer .links a { border: 1px solid var(--accent); color: var(--accent); padding: 10px 26px; border-radius: 99px; font-size: 15px; transition: .2s; }
+  footer .links a:hover { background: var(--accent); color: var(--bg); }
+  footer .phone { color: var(--muted); letter-spacing: 1px; margin-bottom: 60px; }
+  footer small { color: var(--muted); }
+
+  #lightbox { position: fixed; inset: 0; z-index: 50; background: #000e; display: none; place-items: center; padding: 20px; cursor: zoom-out; }
+  #lightbox.open { display: grid; }
+  #lightbox img { width: auto; height: auto; max-width: 100%; max-height: 92vh; object-fit: contain; }
+
+  /* ───── موبايل ───── */
+  @media (max-width: 760px) {
+    .screen { width: 90vw; height: min(calc(var(--vh) * 60), 118vw); aspect-ratio: auto; top: calc(var(--vh) * 9); }
+    .slide.split { flex-direction: column; align-items: stretch; gap: 14px; }
+    .slide.split .ph-wrap { flex: 0 0 42%; }
+    .seats { height: calc(var(--vh) * 28); }
+    .row.r1 { bottom: calc(var(--vh) * 11); } .row.r2 { bottom: calc(var(--vh) * 3); } .row.r3 { bottom: calc(var(--vh) * -8); }
+    /* الشريط بيصير عمودي وبسكرول عادي */
+    .stripView { position: relative; height: auto; min-height: calc(var(--vh) * 100); display: block; padding: 70px 0 60px; }
+    .strip { flex-direction: column; width: 92vw; height: auto; margin: 0 auto; padding: 16px 34px; gap: 12px; transform: none !important; }
+    .strip::before, .strip::after { top: 0; bottom: 0; height: auto; width: 14px; left: auto; right: auto;
+      background: repeating-linear-gradient(180deg, transparent 0 10px, #e9d7b4 10px 26px, transparent 26px 36px); }
+    .strip::before { left: 9px; } .strip::after { right: 9px; }
+    .frame { height: auto; width: 100% !important; }
+    .frame.photo, .frame.photo.tall { aspect-ratio: 4 / 5; }
+    .frame.text { padding: 26px 20px 30px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#"><span class="ar">ليث</span><span class="en">Laith</span><i>.</i></a>
+  <button id="langBtn" type="button" aria-label="Switch language"><span class="ar">EN</span><span class="en">عربي</span></button>
+</nav>
+
+<!-- الفصل الأول: القاعة -->
+<div id="hallTrack">
+  <div class="hallView">
+    <div class="hall" id="hall">
+      <div class="curtain l"></div><div class="curtain r"></div>
+      <div class="beam"></div>
+      <div class="screen" id="screen"><div class="counter" id="counter"></div></div>
+      <div class="seats" id="seats"></div>
+    </div>
+    <div class="hint" id="hint"><span class="ar">انزل لتبلّش العرض</span><span class="en">SCROLL TO START THE FILM</span><b>↓</b></div>
+  </div>
+</div>
+
+<!-- الفصل التاني: شريط الفيلم -->
+<div id="stripTrack">
+  <div class="stripView"><div class="strip" id="strip"></div></div>
+</div>
+
+<footer id="contact">
+  <div class="end"><span class="ar">— النهاية —</span><span class="en">— The End —</span></div>
+  <h2><span class="ar">خلّينا نشتغل سوا</span><span class="en">Let's work together</span></h2>
+  <div class="links">
+    <a href="https://www.instagram.com/theycallmetimmy___" target="_blank" rel="noopener">Instagram</a>
+    <a href="mailto:laithjamoul44@gmail.com">Email</a>
+    <a href="https://wa.me/963967596361" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+  <p class="phone"><a href="tel:+963967596361" dir="ltr">+963 967 596 361</a></p>
+  <small>© 2026 <span class="ar">ليث جمول</span><span class="en">Laith Jamoul</span></small>
+</footer>
+
+<div id="flash"></div>
+<div id="lightbox"><img alt=""></div>
+
+<script>
+/* ════════ المحتوى — عدّل النصوص والصور من هون ════════ */
+const STORY = [
+  { t: ['البداية', 'THE BEGINNING'],
+    ar: 'اسمي ليث جمول، عمري ١٩ سنة. من صغري برسم وبشتغل هاند ميد وبحب الأشياء الفنية، حتى طريقة لبسي غريبة وما بتشبه اللباس التقليدي للمجتمع. بهتم بالفاشن، وما بحب الشي التريندي والمعتاد.',
+    en: "My name is Laith Jamoul, and I'm 19. Since I was a kid I've been drawing, making things by hand and falling for anything artistic. Even the way I dress is unusual and doesn't look like what people around me wear. I care about fashion, and I've never liked what's trendy or expected." },
+  { t: ['التفاصيل', 'THE DETAILS'],
+    ar: 'من وقت ما كنت صغير كنت حب وثّق اللحظات والذكريات، واحتفظ بالأشياء اللي بحبها وبالأشياء العتيقة. ومن عمر الـ ١٧ تقريباً بلّشت اكتشف شو بحب فعلاً. بلّشت صوّر أشياء عادية؛ أي شي كنت شوفه كنت حس فيه طابع غريب أو شي ملفت. كنت دقّق عالتفاصيل اللي ما حدا بيشوفها، وحاول أظهرها بأسلوبي.',
+    en: "I always loved documenting moments and memories, and keeping the things I love, especially old things. Around the age of 17 I started discovering what I really like. I began photographing ordinary things; anything I saw seemed to have something strange or striking about it. I looked closely at the details nobody else could see, and tried to show them in my own way." },
+  { t: ['الصورة المتحركة', 'MOVING IMAGE'],
+    ar: 'ما اكتفيت بالتصوير الفوتوغرافي. بلّشت صوّر فيديو لأشخاص وأماكن بطريقة سينمائية بسيطة وبطابعي الخاص، اللي مايل للـ aesthetic mood والـ vintage mood. اكتشفت إني بحب الشي العتيق، لأنه بيخلّي قيمة الشي المعنوية تظهر أكتر من المادية. صرت عدّل الصور على Lightroom والفيديوهات على CapCut وأنشرها، ولاقيت إقبال كتير كبير من الناس ومن رفقاتي القراب.',
+    en: "Photography wasn't enough. I started filming people and places in a simple cinematic way with my own touch, leaning toward an aesthetic, vintage mood. I found out I love old things, because they let the sentimental value of something show more than its material value. I edited photos in Lightroom and videos in CapCut and posted them, and the response from people and from my close friends was huge." },
+  { t: ['الكاميرات القديمة', 'OLD CAMERAS'],
+    ar: 'لقيت عنّا كاميرا ديجيتال قديمة ما بتشتغل، وأنا بالأصل مولع بالكاميرات القديمة والتصوير الفوري وكاميرات الكوداك. صلّحتها وبلّشت صوّر فيها رفقاتي وأعمل ريلز، لأني كتير بحب مود التصوير فيها. بعدها صلّحت كاميرا الكوداك، كاميرا الأفلام، ولهلق بعدني بصوّر فيها على أمل لاقي طريقة حمّض فيها الفيلم.',
+    en: "At home I found an old digital camera that didn't work. I'm obsessed with old cameras, instant photography and Kodak cameras, so I fixed it and started shooting my friends and making reels with it, because I love the mood it gives. Then I fixed a Kodak film camera, and I'm still shooting on it today, hoping to find a way to develop the film." },
+  { t: ['أول شغل', 'FIRST JOB'],
+    ar: 'من ٨ أشهر إجاني أول عرض شغل: مسرح بمدينتنا اسمه «كرتون ستيج». عملت مقابلة مع مدير المسرح فراس حاتم ووافي العباس، شافوا شغلي وكتير عجبهم، وضلّيت معهم ٤ شهور. الشي اللي كنت صوّره لأنه بنظري حلو وبيعبّر، تحوّل لشغل بيطالعلي مردود مادي وبيبنيلي طريق لمستقبلي.',
+    en: "Eight months ago my first job offer came: a theatre in my city called Cartoon Stage. I interviewed with the theatre's director Firas Hatem and with Wafi Al-Abbas; they liked my work a lot, and I stayed for four months. What I used to shoot simply because I found it beautiful and expressive became work that paid, and a road toward my future." },
+  { t: ['صرت انعرف', 'GETTING KNOWN'],
+    ar: 'بعدها صرت انعرف بالمدينة وصار في ناس تطلبني لتصوير إعلانات. اشتغلت بشركة NVT بقسم الماركيتينغ، وكان شرط أساسي عندهم اللغة الإنجليزية القوية، وأنا كنت محقّقه لأني طوّرت لغتي لحالي من الأغاني والأفلام. بعدها اشتغلت فري لانس بتصوير محتوى إعلاني لمحلات تجارية، وجلسات تصوير ومشاريع تخرّج، وفترة قصيرة مع شركة ماركيتينغ.',
+    en: "After that people in the city started to know me and ask me to shoot ads. I joined the marketing department at NVT, where strong English was a main requirement. I had it, because I taught myself through songs and films. Then I freelanced, shooting ad content for local shops, photo sessions and graduation projects, and spent a short time with a marketing agency." },
+  { t: ['الأدوات', 'TOOLS'],
+    ar: 'قررت ركّز على حالي أكتر، فجرّبت البرامج الأوسع متل Adobe&nbsp;Premiere و&nbsp;DaVinci&nbsp;Resolve وحبّيتها كتير. بس بسبب محدودية الأدوات ما قدرت طوّر حالي فيها كفاية، لأن ما عندي غير موبايلي صوّر وعدّل عليه.',
+    en: "I decided to focus on myself, so I tried bigger editing software like Adobe Premiere and DaVinci Resolve and loved them. But my tools are limited: my phone is the only thing I have to shoot and edit on, so I couldn't go as far with them as I wanted." },
+  { t: ['الإخراج', 'DIRECTING'],
+    ar: 'هلق أنا بشتغل بشركة Art Made بقسم الماركيتينغ، تصوير وإيديت. اكتشفت إني مش بس بحب التصوير؛ بحب الديكور والإضاءة كمان، وبصنع شغلات هاند ميد وبنسّق فيها غرفتي لتشبهني. فسألت حالي: شو الشي الشامل لكل هدول؟ وطلع الجواب: الإخراج السينمائي.',
+    en: "Today I work in the marketing department at Art Made, shooting and editing. I realised I don't only love the camera; I love set decoration and lighting too, and I make handmade pieces and arrange my room with them so it looks like me. So I asked myself: what brings all of this together? The answer was film directing." },
+  { t: ['الطريق', 'THE ROAD AHEAD'],
+    ar: 'تخرّجت من الثانوية دورة ٢٠٢٥ بمعدل ٨٥٪، بس شهادتي مش معترف فيها بسبب الظروف اللي صارت بمنطقتي. فهلق عم اشتغل وادرس سوا لحتى عيد البكالوريا وفوت عالفرع اللي بدي ياه.',
+    en: "I graduated from high school in 2025 with an 85% average, but my certificate isn't recognised because of what happened in my region. So now I work and study at the same time, to retake the baccalaureate and get into the university programme I want." },
+];
+const LOVES = [
+  { t: ['الألوان', 'Colour'],
+    ar: 'أول شي بتلقطه عيني بأي مشهد. اللون لحاله بيحدد مود الصورة قبل ما يصير فيها أي شي.',
+    en: 'The first thing my eye catches in any scene. Colour alone sets the mood before anything happens.' },
+  { t: ['التكوين', 'Composition'],
+    ar: 'وين الشخص أو العنصر اللي عم نصوّره موجود بالكادر. مكانه بيحكي عنه أكتر من أي حوار.',
+    en: 'Where the person or the subject sits in the frame. Its place says more than any dialogue.' },
+  { t: ['الإضاءة', 'Light'],
+    ar: 'الإضاءة الطبيعية اللي فايتة من الشبابيك، وكيف بترسم المشهد.',
+    en: 'Natural light coming in through the windows, and the way it shapes a scene.' },
+];
+
+/* ════════ بناء الصفحة ════════ */
+const bi = (ar, en) => `<span class="ar">${ar}</span><span class="en">${en}</span>`;
+const num = i => bi(['٠١','٠٢','٠٣','٠٤','٠٥','٠٦','٠٧','٠٨','٠٩'][i], String(i + 1).padStart(2, '0'));
+const chap = (i, s) => `<div class="chap">${num(i)} — ${bi(s.t[0], s.t[1])}</div>`;
+const para = s => `<p class="ar">${s.ar}</p><p class="en">${s.en}</p>`;
+const storySlide = i => `<div class="slide">${chap(i, STORY[i])}${para(STORY[i])}</div>`;
+const picSlide = f => `<div class="slide pic"><img src="images/${f}" alt=""></div>`;
+const storyFrame = i => `<div class="frame text">${chap(i, STORY[i])}${para(STORY[i])}</div>`;
+const photo = (f, tall) => `<figure class="frame photo${tall ? ' tall' : ''}"><img src="images/${f}" alt=""></figure>`;
+const love = i => `<div class="frame text"><div class="chap">${num(i)}</div><h3>${bi(LOVES[i].t[0], LOVES[i].t[1])}</h3>${para(LOVES[i])}</div>`;
+
+// اللي بينعرض على شاشة القاعة
+document.getElementById('screen').insertAdjacentHTML('beforeend', [
+  `<div class="slide title"><div class="bgimg"><img src="images/hero.jpg" alt=""></div>
+     <div class="chap">${bi('مصوّر · صانع محتوى بصري · مخرج عالطريق', 'PHOTOGRAPHER · VISUAL CREATOR · DIRECTOR IN THE MAKING')}</div>
+     <h1>${bi('ليث جمول', 'Laith Jamoul')}</h1>
+     <p class="ar">بصوّر التفاصيل اللي ما حدا بينتبهلها، وبحاول خلّيها تحكي.</p>
+     <p class="en">I photograph the details nobody notices, and try to make them speak.</p></div>`,
+  `<div class="slide split"><div class="ph-wrap"><img src="images/portrait.jpg" alt="Laith Jamoul"></div><div class="txt">${chap(0, STORY[0])}${para(STORY[0])}</div></div>`,
+  storySlide(1), picSlide('01.jpg'),
+  storySlide(2), storySlide(3), picSlide('02.jpg'),
+  storySlide(4),
+].join(''));
+
+// اللي بينعرض على شريط الفيلم
+document.getElementById('strip').innerHTML = [
+  storyFrame(5), photo('03.jpg'),
+  storyFrame(6), storyFrame(7), photo('04.jpg', true),
+  storyFrame(8),
+  `<div class="frame text head"><h2>${bi('شو بيلفتني بالسينما', 'What catches my eye in cinema')}</h2>
+     <p class="quote ar">«الصورة بتقدر تحكي قصة وتوصّل شعور، بدون ما تحتاج تشرح.»</p>
+     <p class="quote en">“An image can tell a story and deliver a feeling without needing to explain.”</p></div>`,
+  love(0), photo('05.jpg'),
+  love(1), photo('06.jpg', true),
+  love(2), photo('07.jpg'),
+  `<div class="frame text"><div class="chap">${bi('المود والأدوات', 'MOOD & TOOLS')}</div><div class="chips">
+     <span>Vintage mood</span><span>Aesthetic mood</span><span>${bi('كوداك فيلم', 'Kodak film')}</span><span>${bi('ديجيتال قديمة', 'Old digital camera')}</span>
+     <span>Lightroom</span><span>CapCut</span><span>DaVinci Resolve</span><span>Adobe Premiere</span></div></div>`,
+  photo('08.jpg'),
+].join('');
+
+// الكراسي
+const seats = document.getElementById('seats');
+[['r1', 27, [3, 8, 9, 15, 20]], ['r2', 21, [5, 11, 14]], ['r3', 15, []]].forEach(([c, n, people]) => {
+  const row = document.createElement('div'); row.className = 'row ' + c;
+  for (let i = 0; i < n; i++) row.insertAdjacentHTML('beforeend', `<div class="seat${people.includes(i) ? ' p' : ''}"></div>`);
+  seats.appendChild(row);
+});
+
+// صورة مؤقتة لما الملف مش موجود
+document.querySelectorAll('img[src^="images/"]').forEach(img => {
+  const fallback = () => { const b = img.parentElement; b.classList.add('ph'); b.textContent = img.getAttribute('src'); };
+  if (img.complete && img.naturalWidth === 0) fallback(); else img.addEventListener('error', fallback);
+});
+
+/* ════════ السكرول ════════ */
+const $ = id => document.getElementById(id);
+const hallTrack = $('hallTrack'), hall = $('hall'), stripTrack = $('stripTrack'), strip = $('strip'), flash = $('flash'), hint = $('hint'), counter = $('counter');
+const slides = [...document.querySelectorAll('.slide')];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const STEP = .8, ZOOM = .9, FADE = .5;       // بوحدة ارتفاع الشاشة
+let vh, mobile, maxX, last = -1;
+
+function layout() {
+  vh = window.innerHeight; mobile = matchMedia('(max-width: 760px)').matches;
+  hallTrack.style.height = (slides.length * STEP + ZOOM + 1) * vh + 'px';
+  if (mobile) { stripTrack.style.height = ''; strip.style.transform = ''; }
+  else { maxX = Math.max(0, strip.offsetWidth - window.innerWidth); stripTrack.style.height = vh * (1 + FADE) + maxX + 'px'; }
+  update();
+}
+function update() {
+  const r = hallTrack.getBoundingClientRect();
+  const scrolled = -r.top, slidesLen = slides.length * STEP * vh;
+  const i = clamp(Math.floor(scrolled / (STEP * vh)), 0, slides.length - 1);
+  if (i !== last) { slides.forEach((s, k) => s.classList.toggle('on', k === i)); counter.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0'); last = i; }
+  hint.style.opacity = scrolled > 40 ? 0 : 1;
+
+  const t = clamp((scrolled - slidesLen) / (ZOOM * vh));      // الترانزشن: زووم لجوّا الشاشة
+  hall.style.transform = t ? `scale(${1 + t * t * 4})` : '';
+  const b = r.bottom - vh;                                     // <= 0 يعني خلصت القاعة
+  if (b > 0) { flash.style.opacity = t > .5 ? Math.pow((t - .5) / .5, 2) : 0; stripTrack.style.visibility = 'hidden'; }
+  else {
+    stripTrack.style.visibility = 'visible';
+    flash.style.opacity = 1 - clamp(-b / (FADE * vh));
+    if (!mobile) { const x = clamp((-b - FADE * vh) / (maxX || 1)) * maxX; strip.style.transform = `translateX(${document.documentElement.dir === 'rtl' ? x : -x}px)`; }
+  }
+}
+let ticking = false;
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { update(); ticking = false; }); } }, { passive: true });
+addEventListener('resize', layout);
+
+/* ════════ اللغة ════════ */
+const setLang = l => {
+  document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+  document.title = l === 'ar' ? 'ليث جمول — مصوّر وصانع أفلام' : 'Laith Jamoul — Photographer & Filmmaker';
+  try { localStorage.setItem('lang', l); } catch (e) {}
+  layout();
+};
+let saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
+const q = new URLSearchParams(location.search).get('lang');
+setLang(q === 'en' || q === 'ar' ? q : (saved || 'ar'));
+$('langBtn').addEventListener('click', () => setLang(document.documentElement.lang === 'ar' ? 'en' : 'ar'));
+if (document.fonts) document.fonts.ready.then(layout);
+addEventListener('load', layout);
+
+/* ════════ تكبير الصور ════════ */
+const lb = $('lightbox');
+document.addEventListener('click', e => {
+  const box = e.target.closest('.frame.photo, .slide.pic');
+  if (!box || box.classList.contains('ph')) return;
+  lb.querySelector('img').src = box.querySelector('img').src; lb.classList.add('open');
+});
+lb.addEventListener('click', () => lb.classList.remove('open'));
+addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+</script>
+</body>
+</html>

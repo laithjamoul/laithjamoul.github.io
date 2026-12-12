@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ليث جمول — المعرض</title>
+<meta name="description" content="معرض صور ليث جمول — وجوه، أماكن، تفاصيل، وكاميرات قديمة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;800&family=Amiri:ital@0;1&family=Cormorant+Garamond:ital@1&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #070505; --text: #f1e9da; --muted: #a89c8c; --accent: #e0a94a; --paper: #f4ecdc; --rh: 280px; --gap: 8px; --pad: clamp(14px, 4vw, 48px); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: 120px; }
+  body { color: var(--text); font-family: "Alexandria", system-ui, sans-serif; font-weight: 300; line-height: 1.9; overflow-x: hidden; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  html[lang="ar"] .en, html[lang="en"] .ar { display: none !important; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  nav { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px var(--pad); background: linear-gradient(#070505f2, #070505cc 70%, transparent); }
+  nav .logo { font-weight: 800; color: #fff; }
+  nav .side { display: flex; align-items: center; gap: 10px; }
+  .pill { border: 1px solid #fff5; color: #fff; font-size: 13px; padding: 5px 14px; border-radius: 99px; line-height: 1.7; transition: .2s; }
+  .pill:hover { border-color: var(--accent); color: var(--accent); }
+
+  #grain { position: fixed; inset: -50%; z-index: 25; pointer-events: none; opacity: .07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: grain .6s steps(4) infinite; }
+  @keyframes grain { 0% { transform: translate(0,0) } 25% { transform: translate(-5%,4%) } 50% { transform: translate(4%,-6%) } 75% { transform: translate(-3%,-3%) } }
+
+  header { padding: clamp(110px, 20vh, 190px) var(--pad) 26px; text-align: center; background: radial-gradient(ellipse 70% 90% at 50% 0%, #33241a, transparent 75%); }
+  .label { color: var(--accent); font-size: 13px; letter-spacing: 3px; }
+  header h1 { font-size: clamp(44px, 11vw, 130px); font-weight: 800; line-height: 1.15; }
+  header p { color: #d8cdbb; font-size: clamp(15px, 2.2vw, 20px); max-width: 32em; margin: 6px auto 0; }
+
+  .chips { position: sticky; top: 52px; z-index: 20; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; padding: 14px var(--pad); background: linear-gradient(transparent, #070505e6 30%, #070505e6 70%, transparent); }
+  .chips a { border: 1px solid #f1e9da33; color: var(--muted); font-size: 13px; padding: 4px 16px; border-radius: 99px; transition: .2s; white-space: nowrap; }
+  .chips a:hover, .chips a.on { border-color: var(--accent); color: var(--accent); }
+
+  section { padding: 34px var(--pad) 10px; max-width: 1700px; margin: 0 auto; }
+  .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 16px; border-bottom: 1px solid #f1e9da1f; padding-bottom: 10px; }
+  .sec-head .num { color: var(--accent); font-size: 13px; letter-spacing: 3px; direction: ltr; }
+  .sec-head h2 { font-size: clamp(22px, 3.6vw, 38px); font-weight: 800; line-height: 1.3; }
+  .sec-head small { margin-inline-start: auto; color: var(--muted); font-size: 12px; letter-spacing: 2px; direction: ltr; }
+
+  /* صفوف متساوية الارتفاع: كل صورة بتاخد عرض على قد نسبتها */
+  .rows { display: flex; flex-wrap: wrap; gap: var(--gap); }
+  .rows::after { content: ""; flex: 1000 0 0; }
+  .ph { flex: calc(var(--r) * 100) 1 calc(var(--r) * var(--rh)); aspect-ratio: var(--r); position: relative; overflow: hidden; background: #15100c; display: block; }
+  .ph img { opacity: 0; transition: opacity .6s, transform .6s cubic-bezier(.2,.7,.2,1), filter .4s; }
+  .ph img.in { opacity: 1; }
+  .ph:hover img, .ph:focus-visible img { transform: scale(1.04); filter: brightness(1.12); }
+
+  footer { text-align: center; padding: 12vh var(--pad) 10vh; }
+  footer .end { font-family: "Cormorant Garamond", "Amiri", serif; font-style: italic; font-size: clamp(30px, 6vw, 60px); line-height: 1.3; }
+  .links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin: 26px 0 30px; }
+  .links a { border: 1px solid var(--accent); color: var(--accent); padding: 10px 24px; border-radius: 99px; font-size: 15px; transition: .2s; }
+  .links a:hover, .links a.solid { background: var(--accent); color: var(--bg); }
+  footer small { color: var(--muted); }
+
+  /* العارض */
+  #lb { position: fixed; inset: 0; z-index: 40; background: #050404f5; display: none; }
+  #lb.open { display: block; }
+  #lb .stage { position: absolute; inset: 56px clamp(8px, 6vw, 90px) 64px; display: grid; place-items: center; }
+  #lb .stage img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: 0 30px 80px #000; transition: opacity .25s; }
+  #lb .stage img.load { opacity: .35; }
+  #lb .top { position: absolute; inset: 0 0 auto 0; height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--pad); direction: ltr; }
+  #lb .count { color: var(--muted); font-size: 13px; letter-spacing: 3px; }
+  #lb .x { font-size: 28px; line-height: 1; width: 44px; height: 44px; color: #fff; }
+  #lb .cat { position: absolute; inset: auto 0 0 0; height: 64px; display: grid; place-items: center; color: var(--accent); font-size: 13px; letter-spacing: 3px; }
+  #lb .arrow { position: absolute; top: 56px; bottom: 64px; width: clamp(44px, 8vw, 90px); font-size: 34px; color: #fff9; transition: color .2s; z-index: 2; }
+  #lb .arrow:hover { color: var(--accent); }
+  #lb .prev { left: 0; } #lb .next { right: 0; }
+
+  @media (max-width: 700px) { :root { --rh: 150px; --gap: 5px; } .chips { top: 48px; gap: 6px; } .chips a { padding: 3px 12px; font-size: 12px; } #lb .arrow { display: none; } #lb .stage { inset: 56px 0 64px; } }
+  @media (prefers-reduced-motion: reduce) { #grain { animation: none; } html { scroll-behavior: auto; } .ph img { transition: opacity .2s; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html"><span class="ar">ليث.</span><span class="en">Laith.</span></a>
+  <div class="side">
+    <a class="pill" href="index.html"><span class="ar">القصة</span><span class="en">The story</span></a>
+    <button class="pill" id="langBtn" type="button" aria-label="Switch language"><span class="ar">EN</span><span class="en">عربي</span></button>
+  </div>
+</nav>
+
+<header>
+  <div class="label"><span class="ar">بعد الفيلم</span><span class="en">AFTER THE FILM</span></div>
+  <h1><span class="ar">المعرض</span><span class="en">Gallery</span></h1>
+  <p><span class="ar">صور من عدستي: ناس، أماكن، وتفاصيل ما حدا بينتبهلها.</span><span class="en">Photos through my lens: people, places, and the details nobody notices.</span></p>
+</header>
+
+<div class="chips" id="chips"></div>
+<main id="gallery"></main>
+
+<footer>
+  <div class="end"><span class="ar">خلّينا نشتغل سوا</span><span class="en">Let's work together</span></div>
+  <div class="links">
+    <a class="solid" href="index.html"><span class="ar">رجوع للقصة</span><span class="en">Back to the story</span></a>
+    <a href="https://www.instagram.com/theycallmetimmy___" target="_blank" rel="noopener">Instagram</a>
+    <a href="mailto:laithjamoul44@gmail.com">Email</a>
+    <a href="https://wa.me/963967596361" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+  <small>© 2026 <span class="ar">ليث جمول</span><span class="en">Laith Jamoul</span></small>
+</footer>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="top"><span class="count" id="lbCount"></span><button class="x" id="lbClose" type="button" aria-label="Close">×</button></div>
+  <button class="arrow prev" id="lbPrev" type="button" aria-label="Previous">‹</button>
+  <button class="arrow next" id="lbNext" type="button" aria-label="Next">›</button>
+  <div class="stage"><img id="lbImg" alt=""></div>
+  <div class="cat" id="lbCat"></div>
+</div>
+<div id="grain"></div>
+
+<script>
+/* ════════ الصور — الترتيب هون هو ترتيب العرض ════════ */
+const DIR = 'images/gallery/';
+const CATS = { people: ['وجوه وناس', 'People'], places: ['أماكن', 'Places'], details: ['تفاصيل', 'Details'], film: ['كاميرات قديمة وفيلم', 'Old cameras & film'] };
+const PHOTOS = [{"f":"01.jpg","c":"people","w":1500,"h":843},{"f":"02.jpg","c":"people","w":1500,"h":844},{"f":"03.jpg","c":"people","w":1440,"h":1080},{"f":"04.jpg","c":"people","w":1500,"h":844},{"f":"05.jpg","c":"people","w":844,"h":1500},{"f":"06.jpg","c":"people","w":844,"h":1500},{"f":"07.jpg","c":"people","w":844,"h":1500},{"f":"08.jpg","c":"people","w":1500,"h":1500},{"f":"09.jpg","c":"people","w":1500,"h":1500},{"f":"10.jpg","c":"people","w":1125,"h":1500},{"f":"11.jpg","c":"people","w":1125,"h":1500},{"f":"12.jpg","c":"people","w":1500,"h":1125},{"f":"13.jpg","c":"people","w":1500,"h":1000},{"f":"14.jpg","c":"people","w":1500,"h":1125},{"f":"15.jpg","c":"people","w":1500,"h":1125},{"f":"16.jpg","c":"people","w":1125,"h":1500},{"f":"17.jpg","c":"people","w":1125,"h":1500},{"f":"18.jpg","c":"people","w":1125,"h":1500},{"f":"19.jpg","c":"people","w":1125,"h":1500},{"f":"20.jpg","c":"people","w":1125,"h":1500},{"f":"21.jpg","c":"people","w":1086,"h":1448},{"f":"22.jpg","c":"places","w":1500,"h":1124},{"f":"23.jpg","c":"places","w":1500,"h":1124},{"f":"24.jpg","c":"places","w":1500,"h":1125},{"f":"25.jpg","c":"places","w":1500,"h":844},{"f":"26.jpg","c":"places","w":1500,"h":1125},{"f":"27.jpg","c":"places","w":1500,"h":1125},{"f":"28.jpg","c":"places","w":1500,"h":1125},{"f":"29.jpg","c":"places","w":844,"h":1500},{"f":"30.jpg","c":"places","w":1500,"h":844},{"f":"31.jpg","c":"places","w":1500,"h":1125},{"f":"32.jpg","c":"places","w":1500,"h":844},{"f":"33.jpg","c":"places","w":1500,"h":844},{"f":"34.jpg","c":"places","w":1500,"h":844},{"f":"35.jpg","c":"places","w":1125,"h":1500},{"f":"36.jpg","c":"places","w":1125,"h":1500},{"f":"37.jpg","c":"places","w":1500,"h":1206},{"f":"38.jpg","c":"details","w":1500,"h":1125},{"f":"39.jpg","c":"details","w":1500,"h":1125},{"f":"40.jpg","c":"details","w":1500,"h":844},{"f":"41.jpg","c":"details","w":1500,"h":844},{"f":"42.jpg","c":"details","w":1500,"h":844},{"f":"43.jpg","c":"details","w":1080,"h":607},{"f":"44.jpg","c":"details","w":844,"h":1500},{"f":"45.jpg","c":"details","w":1500,"h":1125},{"f":"46.jpg","c":"details","w":1500,"h":1125},{"f":"47.jpg","c":"details","w":1500,"h":844},{"f":"48.jpg","c":"details","w":1206,"h":1500},{"f":"49.jpg","c":"details","w":844,"h":1500},{"f":"50.jpg","c":"details","w":1500,"h":1125},{"f":"51.jpg","c":"details","w":1500,"h":844},{"f":"52.jpg","c":"details","w":1125,"h":1500},{"f":"53.jpg","c":"details","w":1500,"h":844},{"f":"54.jpg","c":"details","w":1125,"h":1500},{"f":"55.jpg","c":"details","w":1206,"h":1500},{"f":"56.jpg","c":"details","w":844,"h":1500},{"f":"57.jpg","c":"film","w":1125,"h":1500},{"f":"58.jpg","c":"film","w":1125,"h":1500},{"f":"59.jpg","c":"film","w":1125,"h":1500},{"f":"60.jpg","c":"film","w":1125,"h":1500},{"f":"61.jpg","c":"film","w":1125,"h":1500},{"f":"62.jpg","c":"film","w":750,"h":737},{"f":"63.jpg","c":"film","w":750,"h":735},{"f":"64.jpg","c":"film","w":750,"h":731},{"f":"65.jpg","c":"film","w":750,"h":735},{"f":"66.jpg","c":"film","w":1125,"h":1500},{"f":"67.jpg","c":"film","w":1125,"h":1500},{"f":"68.jpg","c":"film","w":1125,"h":1500},{"f":"69.jpg","c":"film","w":1125,"h":1500},{"f":"70.jpg","c":"film","w":1206,"h":1500},{"f":"71.jpg","c":"film","w":1206,"h":1500},{"f":"72.jpg","c":"film","w":1206,"h":1500},{"f":"73.jpg","c":"film","w":1500,"h":1206}];
+
+const bi = (ar, en) => `<span class="ar">${ar}</span><span class="en">${en}</span>`;
+const $ = id => document.getElementById(id);
+const keys = Object.keys(CATS);
+
+$('chips').innerHTML = keys.map(k => `<a href="#${k}" data-k="${k}">${bi(...CATS[k])}</a>`).join('');
+$('gallery').innerHTML = keys.map((k, n) => {
+  const list = PHOTOS.map((p, i) => ({ ...p, i })).filter(p => p.c === k);
+  return `<section id="${k}"><div class="sec-head"><span class="num">0${n + 1}</span><h2>${bi(...CATS[k])}</h2><small>${list.length} ${bi('صورة', 'PHOTOS')}</small></div>
+    <div class="rows">${list.map(p => `<a class="ph" href="${DIR}${p.f}" data-i="${p.i}" style="--r:${(p.w / p.h).toFixed(3)}"><img src="${DIR}t/${p.f}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async" alt="${CATS[k][1]} — ${p.i + 1}"></a>`).join('')}</div></section>`;
+}).join('');
+document.querySelectorAll('.ph img').forEach(img => { const on = () => img.classList.add('in'); img.complete ? on() : img.addEventListener('load', on); });
+
+/* الشريحة المضوّاية حسب القسم اللي عالشاشة */
+const chipFor = k => document.querySelector(`.chips a[data-k="${k}"]`);
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { document.querySelectorAll('.chips a').forEach(a => a.classList.remove('on')); chipFor(e.target.id).classList.add('on'); } }), { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('section').forEach(s => io.observe(s));
+
+/* ════════ العارض ════════ */
+const lb = $('lb'), lbImg = $('lbImg');
+let cur = -1, lastFocus = null;
+const rtl = () => document.documentElement.dir === 'rtl';
+function show(i) {
+  cur = (i + PHOTOS.length) % PHOTOS.length;
+  const p = PHOTOS[cur];
+  lbImg.classList.add('load'); lbImg.src = DIR + 't/' + p.f;            // المصغّرة فوراً، وبعدها الأصل
+  const full = new Image(); full.onload = () => { if (PHOTOS[cur] === p) { lbImg.src = full.src; lbImg.classList.remove('load'); } }; full.src = DIR + p.f;
+  $('lbCount').textContent = String(cur + 1).padStart(2, '0') + ' / ' + PHOTOS.length;
+  $('lbCat').innerHTML = bi(...CATS[p.c]);
+  const nx = PHOTOS[(cur + 1) % PHOTOS.length]; new Image().src = DIR + nx.f;
+}
+function open(i) { lastFocus = document.activeElement; lb.classList.add('open'); document.body.style.overflow = 'hidden'; show(i); $('lbClose').focus(); }
+function close() { lb.classList.remove('open'); document.body.style.overflow = ''; lbImg.removeAttribute('src'); if (lastFocus) lastFocus.focus(); }
+$('gallery').addEventListener('click', e => { const a = e.target.closest('.ph'); if (a) { e.preventDefault(); open(+a.dataset.i); } });
+$('lbClose').addEventListener('click', close);
+$('lbPrev').addEventListener('click', () => show(cur + (rtl() ? 1 : -1)));   // بالعربي: اليسار = التالي
+$('lbNext').addEventListener('click', () => show(cur + (rtl() ? -1 : 1)));
+lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('stage')) close(); });
+addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') close();
+  else if (e.key === 'ArrowLeft') show(cur + (rtl() ? 1 : -1));
+  else if (e.key === 'ArrowRight') show(cur + (rtl() ? -1 : 1));
+  else if (e.key === 'Tab') { e.preventDefault(); const f = [$('lbClose'), $('lbPrev'), $('lbNext')].filter(b => b.offsetParent); f[(f.indexOf(document.activeElement) + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus(); }
+});
+let tx = null;
+lb.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+lb.addEventListener('touchend', e => { if (tx === null) return; const d = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(d) > 45) show(cur + ((d < 0) === rtl() ? -1 : 1)); }, { passive: true });
+
+/* ════════ اللغة (نفس مفتاح صفحة القصة) ════════ */
+const setLang = l => {
+  document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+  document.title = l === 'ar' ? 'ليث جمول — المعرض' : 'Laith Jamoul — Gallery';
+  try { localStorage.setItem('lang', l); } catch (e) {}
+};
+let saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
+const q = new URLSearchParams(location.search).get('lang');
+setLang(q === 'en' || q === 'ar' ? q : (saved || 'ar'));
+$('langBtn').addEventListener('click', () => setLang(document.documentElement.lang === 'ar' ? 'en' : 'ar'));
+</script>
+</body>
+</html>
